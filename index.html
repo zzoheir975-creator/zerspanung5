@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050607"><meta name="description" content="Zerspanungsrechner für Fräsen und Drehen">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>Zerspanungsrechner</title>
+</head><body><div class="app">
+<header><button class="icon">☰</button><div><b>Zerspanungsrechner</b><small>Entwickelt von Afkir Zoheir</small></div><button class="icon">⚙</button></header>
+<main>
+<section class="hero"><div class="heroart">⚙</div><div><em>PROFESSIONELL. PRÄZISE. ZUVERLÄSSIG.</em><h1>Zerspanungs-<br>rechner</h1><p>Werkstoff eingeben → Werkstoffgruppe & Richt-Schnittdaten abrufen → Drehzahl n und Vorschubgeschwindigkeit Vf berechnen.</p></div></section>
+<h3>01 <span>VERFAHREN</span></h3><div class="grid">
+<button class="method active" data-m="mill">⚙<strong>Fräsen</strong><small>n = vc/(π·d)<br>Vf = n·fz·z</small></button>
+<button class="method" data-m="turn">▰<strong>Drehen</strong><small>n = vc/(π·d)<br>Vf = n·f</small></button></div>
+<h3>02 <span>WERKSTOFF</span><button id="refresh">↻</button></h3>
+<div class="search"><input id="material" value="C45" placeholder="Kurzname (z.B. C45) oder Werkstoffnummer">⌕</div><div id="mat" class="card"></div>
+<h3>03 <span>SCHNITTDATEN (RICHTWERTE)</span></h3><div class="grid">
+<label>vc<small>Schnittgeschwindigkeit</small><input id="vc" type="number" value="125"></label>
+<label>fz<small>Vorschub/Zahn</small><input id="fz" type="number" value=".07" step=".01"></label></div>
+<h3>04 <span>GEOMETRIE</span></h3><div class="grid">
+<label>d<small>Fräserdurchmesser</small><input id="d" type="number" value="10"></label>
+<label>z<small>Zähnezahl Fräser</small><input id="z" type="number" value="4"></label></div>
+<section class="results"><b>⌁ ERGEBNISSE</b><div class="grid"><div class="result green"><small>DREHZAHL n</small><strong id="rpm">3979</strong><span>1/min</span></div><div class="result orange"><small>VORSCHUB Vf</small><strong id="feed">1114</strong><span>mm/min</span></div></div></section>
+<p class="notice">ⓘ Werkstoffgruppe und R<sub>m</sub> stammen aus den hinterlegten Werkstoff-Tabellen. Die vc/f-Werte sind allgemeine Richtwerte für HM-Zerspanung.</p>
+<button class="reset" onclick="location.reload()">↻ Zurücksetzen</button>
+</main><nav><button class="sel">⌂<small>Berechnung</small></button><button>◷<small>Verlauf</small></button><button>ⓘ<small>Info</small></button></nav>
+</div><script src="app.js"></script></body></html>
